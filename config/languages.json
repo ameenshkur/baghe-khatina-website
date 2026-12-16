@@ -1,0 +1,23 @@
+{
+  "en": {
+    "file": "index.html",
+    "dir": "ltr",
+    "flag": "assets/flags/en.png",
+    "name": "English",
+    "locale": "en_GB"
+  },
+  "ar": {
+    "file": "ar.html",
+    "dir": "rtl",
+    "flag": "assets/flags/ar.png",
+    "name": "العربية",
+    "locale": "ar_IQ"
+  },
+  "ckb": {
+    "file": "ku.html",
+    "dir": "rtl",
+    "flag": "assets/flags/kurdistan.svg",
+    "name": "کوردی",
+    "locale": "ckb_IQ"
+  }
+}

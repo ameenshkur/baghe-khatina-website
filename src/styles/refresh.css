@@ -226,9 +226,9 @@ html[dir=rtl] .slot-index,html[dir=rtl] .slot-spec{text-transform:none;letter-sp
 }
 
 /* Editorial type: a display voice for each script, steady body text below it. */
-@font-face{font-family:Instrument Serif;src:url('assets/fonts/instrument-serif-regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:Instrument Serif;src:url('assets/fonts/instrument-serif-italic.ttf') format('truetype');font-style:italic;font-weight:400;font-display:swap}
-@font-face{font-family:Kufam;src:url('assets/fonts/kufam-variable.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Instrument Serif;src:url('../assets/fonts/instrument-serif-regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Instrument Serif;src:url('../assets/fonts/instrument-serif-italic.ttf') format('truetype');font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:Kufam;src:url('../assets/fonts/kufam-variable.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
 :root{--display:'Instrument Serif',Georgia,serif}
 html[lang=ar],html[lang=ckb]{--display:Kufam,Alexandria,sans-serif}
 html[lang=en] body,html[lang=ar] body{font-family:Alexandria,Arial,sans-serif}
@@ -555,7 +555,7 @@ body{background:var(--paper);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.contact-channel:hover{transform:none}}
 
 /* The supplied Crafter face is Latin-only. Arabic and Sorani keep their own display fonts. */
-@font-face{font-family:Crafter;src:url('assets/fonts/crafter-regular.otf') format('opentype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Crafter;src:url('../assets/fonts/crafter-regular.otf') format('opentype');font-style:normal;font-weight:400;font-display:swap}
 html[lang=en]{--display:Crafter,Georgia,serif}
 html[lang=en] h1,html[lang=en] h2,html[lang=en] .interlude-title,html[lang=en] .own-labels h3{font-weight:400}
 html[lang=en] .hero-copy h1{font-size:clamp(58px,6.6vw,100px);line-height:1.06;letter-spacing:-.035em}

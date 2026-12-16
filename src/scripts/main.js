@@ -6,8 +6,7 @@ const languageButton = picker?.querySelector('.language-trigger');
 const languageMenu = picker?.querySelector('.language-menu');
 const menuButton = document.querySelector('.menu-toggle');
 const mainNav = document.querySelector('.main-nav');
-const isArabic = document.documentElement.dir === 'rtl';
-const isKurdish = document.documentElement.lang === 'ckb';
+const isRTL = document.documentElement.dir === 'rtl';
 
 function setLanguageMenu(open) {
   if (!languageButton || !languageMenu) return;
@@ -18,7 +17,7 @@ function setLanguageMenu(open) {
 function setMobileMenu(open) {
   if (!menuButton || !mainNav) return;
   menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.setAttribute('aria-label', isKurdish ? (open ? 'مێنیووەکە دابخە' : 'مێنیووەکە بکەرەوە') : isArabic ? (open ? 'أغلق القائمة' : 'افتح القائمة') : (open ? 'Close menu' : 'Open menu'));
+  menuButton.setAttribute('aria-label', open ? menuButton.dataset.close : menuButton.dataset.open);
   mainNav.classList.toggle('is-open', open);
 }
 
@@ -132,11 +131,7 @@ if (!motionPreference.matches) {
 const portfolioWall = document.querySelector('.partner-wall');
 if (portfolioWall) {
   const cards = [...portfolioWall.querySelectorAll(':scope > .partner-logo')];
-  const words = isKurdish
-    ? { region: 'کۆمەڵەی براندەکان', list: 'براندێک هەڵبژێرە', previous: 'براندی پێشوو', next: 'براندی داهاتوو', label: 'کۆمەڵەی براندەکان' }
-    : isArabic
-      ? { region: 'محفظة العلامات', list: 'اختر علامة', previous: 'العلامة السابقة', next: 'العلامة التالية', label: 'محفظة العلامات' }
-      : { region: 'Brand portfolio', list: 'Choose a brand', previous: 'Previous brand', next: 'Next brand', label: 'Portfolio' };
+  const words = portfolioWall.dataset;
   if (cards.length > 1) {
     const carousel = document.createElement('div');
     carousel.className = 'portfolio-carousel';
@@ -154,11 +149,11 @@ if (portfolioWall) {
     const previous = document.createElement('button');
     previous.type = 'button';
     previous.setAttribute('aria-label', words.previous);
-    previous.textContent = isArabic ? '→' : '←';
+    previous.textContent = isRTL ? '→' : '←';
     const next = document.createElement('button');
     next.type = 'button';
     next.setAttribute('aria-label', words.next);
-    next.textContent = isArabic ? '←' : '→';
+    next.textContent = isRTL ? '←' : '→';
     const count = document.createElement('span');
     count.className = 'portfolio-count';
     count.setAttribute('aria-live', 'polite');
@@ -246,7 +241,7 @@ if (portfolioWall) {
     carousel.addEventListener('keydown', event => {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
-        showBrand(current + (event.key === 'ArrowRight' ? 1 : -1) * (isArabic ? -1 : 1), true);
+        showBrand(current + (event.key === 'ArrowRight' ? 1 : -1) * (isRTL ? -1 : 1), true);
       }
     });
     showBrand(0);

@@ -1,7 +1,7 @@
 """Extract every embedded image placement from a company profile PDF.
 
 Usage: python tools/extract_profile_images.py path/to/profile.pdf
-Optional: --output profile-images/full-pdf-extraction
+Optional: --output resources/profile-images/full-pdf-extraction
 Requires PyMuPDF (`pip install pymupdf`).
 """
 
@@ -16,7 +16,7 @@ import fitz
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", type=Path)
-    parser.add_argument("--output", type=Path, default=Path("profile-images/extracted"))
+    parser.add_argument("--output", type=Path, default=Path("resources/profile-images/extracted"))
     args = parser.parse_args()
     if not args.pdf.is_file():
         parser.error(f"PDF not found: {args.pdf}")
